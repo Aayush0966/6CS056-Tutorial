@@ -69,18 +69,9 @@
                                     Edit
                                 </a>
 
-                                <form action="{{ route('tasks.destroy', $task) }}"
-                                    method="POST"
-                                    onsubmit="return confirm('Delete this task?')">
-
-                                    @csrf
-                                    @method('DELETE')
-
-                                    <button class="btn btn-danger">
-                                        Delete
-                                    </button>
-
-                                </form>
+                            <button class="btn btn-danger" data-id="{{ $task->id }}" onclick="openDeleteModal(this)">
+    Delete
+</button>
                                 @endcan
 
                             </div>
@@ -107,5 +98,8 @@
         </div>
 
     </div>
-
+    <x-modal id="task-modal" />
+@push('scripts')
+    <script src="/js/tasks.js"></script>
+@endpush
 </x-layouts.app>

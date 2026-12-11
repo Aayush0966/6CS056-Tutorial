@@ -20,4 +20,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::resource('tasks', TaskController::class);
+    Route::get('/tasks/{task}/delete', [TaskController::class, 'delete'])->name('tasks.delete');
 });
