@@ -91,17 +91,25 @@ class TaskController extends Controller
             ->with('success', 'Task updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Task $task)
+    public function delete(Task $task)
+    {
+        Gate::authorize('manage-task', $task);
+
+        return view('tasks.partials.delete-confirmation', compact('task'));
+    }
+
+    public function destroy(Request $request, Task $task)
     {
         if (Gate::denies('manage-task', $task)) {
-    return redirect()->route('tasks.index')
-        ->with('error', 'You do not have permission to manage this task.');
-}
+            return redirect()->route('tasks.index')
+                ->with('error', 'You do not have permission to manage this task.');
+        }
 
         $task->delete();
+
+        if ($request->ajax()) {
+            return response()->noContent();
+        }
 
         return redirect()
             ->route('tasks.index')
