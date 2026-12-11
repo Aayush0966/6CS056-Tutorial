@@ -20,7 +20,7 @@
     {{ session('error') }}
 </x-alert>
 @endif
-
+<x-searchbar id="search" placeholder="Search tasks..." />
     <div class="card">
 
         <div class="table-wrapper">
@@ -98,6 +98,10 @@
         </div>
 
     </div>
+    <div id="pagination">
+        <x-pagination :paginator="$tasks" />
+    </div>
+
     <x-modal id="task-modal" />
 @push('scripts')
     <script src="/js/tasks.js"></script>
