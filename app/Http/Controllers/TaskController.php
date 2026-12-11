@@ -13,16 +13,23 @@ class TaskController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
-    {
-        if ($request->user()->isAdmin()) {
-            $tasks = Task::latest()->get();
-        } else {
-            $tasks = $request->user()->tasks()->latest()->get();
-        }
+public function index(Request $request)
+{
+    $user = $request->user();
+    $query = $user->isAdmin() ? Task::query() : $user->tasks();
 
-        return view("tasks.index", compact('tasks'));
+    if ($request->filled('search')) {
+        $query->where('title', 'like', '%' . $request->search . '%');
     }
+
+    $tasks = $query->latest()->paginate(5)->withQueryString();
+
+    if ($request->ajax()) {
+        return response()->json($tasks, 200);
+    }
+
+    return view("tasks.index", compact('tasks'));
+}
 
     /**
      * Show the form for creating a new resource.
