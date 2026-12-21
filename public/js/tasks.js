@@ -126,47 +126,44 @@ document.addEventListener("click", (e) => {
 });
 
 function renderTable(tasks) {
-    const tbody = document.querySelector("table tbody");
-    tbody.innerHTML = "";
+    const grid = document.getElementById("task-grid");
+    grid.innerHTML = "";
 
-    // Empty state
     if (tasks.length === 0) {
-        tbody.innerHTML = `
-            <tr>
-                <td colspan="4">
-                    <div class="empty-state">
-                        <h3>No tasks found</h3>
-                        <p>Try a different search term.</p>
-                    </div>
-                </td>
-            </tr>
+        grid.innerHTML = `
+            <div class="rounded-lg border border-gray-200 bg-white p-10 text-center text-gray-500 md:col-span-2 lg:col-span-3">
+                <h3 class="font-semibold text-gray-900">No tasks found</h3>
+                <p class="mt-1 text-sm">Try a different search term.</p>
+            </div>
         `;
         return;
     }
 
+    const badges = {
+        pending: "bg-amber-100 text-amber-800",
+        in_progress: "bg-blue-100 text-blue-800",
+        completed: "bg-green-100 text-green-800",
+    };
+
     tasks.forEach((task) => {
         const statusLabel = formatStatus(task.status);
         const dueDate = task.due_date ? formatDate(task.due_date) : "Not set";
-        const row = document.createElement("tr");
-        row.innerHTML = `
-            <td><strong>${escapeHtml(task.title)}</strong></td>
-            <td>
-                <span class="badge badge-${escapeHtml(task.status)}">
-                    ${escapeHtml(statusLabel)}
-                </span>
-            </td>
-            <td>${dueDate}</td>
-            <td>
-                <div class="actions">
-                    <a href="/tasks/${task.id}" class="btn btn-outline">View</a>
-                    <a href="/tasks/${task.id}/edit" class="btn btn-secondary">Edit</a>
-                    <button class="btn btn-danger" data-id="${task.id}" onclick="openDeleteModal(this)">
-                        Delete
-                    </button>
-                </div>
-            </td>
+        const card = document.createElement("article");
+        card.className = "flex h-full flex-col rounded-lg border border-gray-200 bg-white p-5 shadow-sm";
+        card.innerHTML = `
+            <div class="mb-3 flex items-start justify-between gap-3">
+                <h2 class="text-lg font-bold text-gray-900">${escapeHtml(task.title)}</h2>
+                <span class="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${badges[task.status] || "bg-gray-100 text-gray-700"}">${escapeHtml(statusLabel)}</span>
+            </div>
+            <p class="mb-4 line-clamp-3 flex-1 text-sm leading-relaxed text-gray-600">${escapeHtml(task.description || "No description provided.")}</p>
+            <p class="mb-5 text-sm text-gray-500">Due: <span class="font-medium text-gray-800">${dueDate}</span></p>
+            <div class="flex flex-wrap gap-2">
+                <a href="/tasks/${task.id}" class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-semibold text-gray-800 hover:bg-gray-100">View</a>
+                <a href="/tasks/${task.id}/edit" class="inline-flex cursor-pointer items-center justify-center rounded-md bg-gray-200 px-4 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-300">Edit</a>
+                <button type="button" class="inline-flex cursor-pointer items-center justify-center rounded-md bg-red-100 px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-200" data-id="${task.id}" onclick="openDeleteModal(this)">Delete</button>
+            </div>
         `;
-        tbody.appendChild(row);
+        grid.appendChild(card);
     });
 }
 
@@ -178,26 +175,26 @@ function renderPagination(paginator) {
         return;
     }
 
-    let html = '<div class="pagination">';
+    let html = '<div class="mt-6 flex flex-wrap items-center gap-2">';
 
     if (paginator.current_page === 1) {
-        html += '<span class="disabled">Prev</span>';
+        html += '<span class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 cursor-not-allowed opacity-50">Prev</span>';
     } else {
-        html += `<a href="#" data-page="${paginator.current_page - 1}">Prev</a>`;
+        html += `<a href="#" data-page="${paginator.current_page - 1}" class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">Prev</a>`;
     }
 
     for (let page = 1; page <= paginator.last_page; page++) {
         if (page === paginator.current_page) {
-            html += `<span class="active">${page}</span>`;
+            html += `<span class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 border-blue-600 bg-blue-600 font-semibold text-white">${page}</span>`;
         } else {
-            html += `<a href="#" data-page="${page}">${page}</a>`;
+            html += `<a href="#" data-page="${page}" class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">${page}</a>`;
         }
     }
 
     if (paginator.current_page === paginator.last_page) {
-        html += '<span class="disabled">Next</span>';
+        html += '<span class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 cursor-not-allowed opacity-50">Next</span>';
     } else {
-        html += `<a href="#" data-page="${paginator.current_page + 1}">Next</a>`;
+        html += `<a href="#" data-page="${paginator.current_page + 1}" class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">Next</a>`;
     }
 
     html += "</div>";

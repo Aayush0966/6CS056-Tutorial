@@ -1,18 +1,10 @@
-@props([
-'title',
-'description' => null
-])
-
-<div class="page-header">
+@props(['title', 'description' => null])
+<div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
     <div>
-        <h1>{{ $title }}</h1>
-
+        <h1 class="text-2xl font-bold text-gray-900">{{ $title }}</h1>
         @if($description)
-        <p>{{ $description }}</p>
+            <p class="mt-1 text-sm text-gray-500">{{ $description }}</p>
         @endif
     </div>
-
-    <div>
-        {{$slot}}
-    </div>
+    <div>{{ $slot }}</div>
 </div>

@@ -1,6 +1,6 @@
 <x-layouts.app title="Register">
     <x-page-header title="Create an account" description="Register to manage your own tasks" />
-    <div class="card">
+    <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
         <form action="{{ route('register') }}" method="POST">
             @csrf
             <x-form.input label="Name" name="name" />
@@ -8,7 +8,7 @@
             <x-form.input label="Password" name="password" type="password" />
             <x-form.input label="Confirm Password" name="password_confirmation" type="password" />
             <x-button type="submit">Register</x-button>
-            <a href="{{ route('login') }}" class="btn btn-secondary">I already have an account</a>
+            <a href="{{ route('login') }}" class="inline-flex cursor-pointer items-center justify-center rounded-md bg-gray-200 px-4 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-300">I already have an account</a>
         </form>
     </div>
 </x-layouts.app>

@@ -5,44 +5,44 @@
         description="View information about this task">
         @can('manage-task', $task)
         <a href="{{ route('tasks.edit', $task) }}"
-            class="btn btn-primary">
+            class="inline-flex cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
             Edit Task
         </a>
         @endcan
     </x-page-header>
 
-    <div class="card">
+    <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
 
         <h2>{{ $task->title }}</h2>
 
-        <div class="detail-label">Description</div>
+        <div class="mt-5 text-sm font-medium text-gray-500">Description</div>
 
-        <div class="detail-value">
+        <div class="mt-1 text-gray-900">
             {{ $task->description ?? 'No description provided.' }}
         </div>
 
-        <div class="detail-label">Status</div>
+        <div class="mt-5 text-sm font-medium text-gray-500">Status</div>
 
-        <div class="detail-value">
-            <span class="badge badge-{{ $task->status }}">
+        <div class="mt-1 text-gray-900">
+            <span class="inline-block rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold text-blue-800">
                 {{ ucfirst(str_replace('_', ' ', $task->status)) }}
             </span>
         </div>
 
-        <div class="detail-label">Due Date</div>
+        <div class="mt-5 text-sm font-medium text-gray-500">Due Date</div>
 
-        <div class="detail-value">
+        <div class="mt-1 text-gray-900">
             {{ $task->due_date?->format('M d, Y') ?? 'Not set' }}
         </div>
 
-        <div class="detail-label">Created At</div>
+        <div class="mt-5 text-sm font-medium text-gray-500">Created At</div>
 
-        <div class="detail-value">
+        <div class="mt-1 text-gray-900">
             {{ $task->created_at->format('M d, Y H:i') }}
         </div>
 
         <a href="{{ route('tasks.index') }}"
-            class="btn btn-secondary">
+            class="inline-flex cursor-pointer items-center justify-center rounded-md bg-gray-200 px-4 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-300">
             Back to Tasks
         </a>
 
